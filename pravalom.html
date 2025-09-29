@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pravalom Material de Construção — Contato</title>
+  <meta name="description" content="Página de contato da Pravalom Material de Construção com link para WhatsApp." />
+  <style>
+    :root{
+      --bg1: #0f172a;
+      --bg2: #0f3d91;
+      --card: rgba(255,255,255,0.06);
+      --accent: #25D366; /* cor padrão WhatsApp */
+      --glass: rgba(255,255,255,0.04);
+      --text: #e6eef8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+    .card{
+      width:min(920px,94%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      display:flex;
+      gap:24px;
+      align-items:center;
+    }
+    .left{flex:1;}
+    .logo{
+      width:92px;height:92px;border-radius:14px;overflow:hidden;
+      background:var(--glass);display:flex;align-items:center;justify-content:center
+    }
+    .logo img{width:100%;height:100%;object-fit:contain}
+    h1{margin:0 0 8px 0;font-size:22px}
+    p{margin:0 0 18px 0;opacity:0.88}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;gap:10px;align-items:center;padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid rgba(255,255,255,0.06);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      transition:transform .12s ease, box-shadow .12s ease;
+      color:var(--text)
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-whatsapp{background:linear-gradient(90deg,var(--accent),#20b85a);border:none;color:#052014}
+    .right{width:260px;display:flex;flex-direction:column;align-items:center;gap:12px}
+    .qr img{width:200px;height:200px;border-radius:12px}
+    footer{margin-top:16px;font-size:12px;opacity:0.8}
+    @media (max-width:760px){
+      .card{flex-direction:column;align-items:stretch}
+      .right{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="left">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px">
+        <div class="logo"><img src="logo.png" alt="Logo Pravalom"></div>
+        <div>
+          <h1>Pravalom Material de Construção</h1>
+          <p>Bem-vindo! Clique abaixo para falar conosco no WhatsApp.</p>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <a id="whatsappBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+          Abrir no WhatsApp
+        </a>
+
+        <a class="btn" href="#" onclick="copyLinks();return false;">Copiar link</a>
+      </div>
+
+      <footer>
+        <div>Arquivo gerado: <strong>index.html</strong></div>
+        <div style="margin-top:6px">Instruções: substitua o arquivo <code>logo.png</code> pela sua imagem recortada (a que você enviou) na mesma pasta do <code>index.html</code>.</div>
+      </footer>
+    </section>
+
+    <aside class="right">
+      <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/551156212757?text=Ol%C3%A1!%20Estou%20entrando%20em%20contato%20pelo%20site%20da%20Pravalom%20Material%20de%20Constru%C3%A7%C3%A3o." alt="QR WhatsApp" />
+      </div>
+      <div style="font-size:13px;opacity:0.9">Escaneie o QR ou clique no botão</div>
+    </aside>
+  </main>
+
+  <script>
+    const PHONE_NUMBER = '551156212757';
+    const WHATSAPP_TEXT = encodeURIComponent('Olá! Estou entrando em contato pelo site da Pravalom Material de Construção.');
+
+    const waLink = `https://wa.me/${PHONE_NUMBER}?text=${WHATSAPP_TEXT}`;
+    document.getElementById('whatsappBtn').href = waLink;
+
+    function copyLinks(){
+      const text = `WhatsApp: ${waLink}`;
+      navigator.clipboard?.writeText(text).then(()=>{
+        alert('Link copiado para a área de transferência');
+      }).catch(()=>{
+        prompt('Copie manualmente este link:', text);
+      });
+    }
+  </script>
+</body>
+</html>
